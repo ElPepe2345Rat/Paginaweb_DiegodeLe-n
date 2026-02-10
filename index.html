@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Accesorios de PC</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        header h1 {
+            margin: 0;
+            color: #00ffff;
+        }
+
+        .contenedor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .producto, .carrito {
+            background-color: rgba(0, 0, 0, 0.75);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 18px rgba(0, 255, 255, 0.25);
+        }
+
+        .producto:hover {
+            transform: scale(1.05);
+        }
+
+        .icono {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ffff, #0077ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+        }
+
+        .producto h2 {
+            color: #00eaff;
+        }
+
+        .precio {
+            font-size: 20px;
+            color: #00ff99;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #00ffff;
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background-color: #00ccff;
+        }
+
+        .quitar {
+            background-color: #ff4d4d;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .quitar:hover {
+            background-color: #ff1a1a;
+        }
+
+        .carrito {
+            margin: 30px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #aaa;
+        }
+    </style>
+
+    <script>
+        let carrito = [];
+        let total = 0;
+
+        function agregar(nombre, precio) {
+            carrito.push({ nombre, precio });
+            total += precio;
+            actualizarCarrito();
+        }
+
+        function quitar(index) {
+            total -= carrito[index].precio;
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            const lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            carrito.forEach((item, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `${item.nombre} - Q ${item.precio.toFixed(2)}
+                    <button class="quitar" onclick="quitar(${index})">Quitar</button>`;
+                lista.appendChild(li);
+            });
+
+            document.getElementById("total").textContent =
+                "Total: Q " + total.toFixed(2);
+        }
+
+        function comprar() {
+            if (carrito.length === 0) {
+                alert("No tiene ningún accesorio seleccionado");
+            } else {
+                alert("Su compra ha sido realizada con éxito");
+                carrito = [];
+                total = 0;
+                actualizarCarrito();
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1>Accesorios de PC</h1>
+    <p>Carrito de compras interactivo</p>
+</header>
+
+<section class="contenedor">
+
+    <div class="producto">
+        <div class="icono">⌨️</div>
+        <h2>Teclado</h2>
+        <p>Marca: Logitech</p>
+        <p class="precio">Q 350.00</p>
+        <button onclick="agregar('Teclado', 350)">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <div class="icono">🖱️</div>
+        <h2>Mouse</h2>
+        <p>Marca: HP</p>
+        <p class="precio">Q 180.00</p>
+        <button onclick="agregar('Mouse', 180)">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <div class="icono">🎧</div>
+        <h2>Audífonos Gamer</h2>
+        <p>Marca: HyperX</p>
+        <p class="precio">Q 520.00</p>
+        <button onclick="agregar('Audífonos Gamer', 520)">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <div class="icono">🖨️</div>
+        <h2>Impresora</h2>
+        <p>Marca: Epson</p>
+        <p class="precio">Q 1,250.00</p>
+        <button onclick="agregar('Impresora', 1250)">Agregar</button>
+    </div>
+
+</section>
+
+<section class="carrito">
+    <h2>Carrito de Compras</h2>
+    <ul id="lista"></ul>
+    <p id="total">Total: Q 0.00</p>
+    <button onclick="comprar()">Comprar</button>
+</section>
+
+<footer>
+    <p>© 2026 | Accesorios de PC</p>
+</footer>
+
+</body>
+</html>
+
+
